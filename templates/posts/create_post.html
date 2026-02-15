@@ -1,0 +1,86 @@
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fafafa;
+    text-align: center;
+    padding: 20px;
+}
+
+.create-post-form {
+    background-color: #fff;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.create-post-form input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #dbdbdb;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.create-post-form textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 10px;
+    border: 1px solid #dbdbdb;
+    border-radius: 5px;
+    resize: vertical;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.create-post-form button {
+    background-color: #3897f0;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.create-post-form button:hover {
+    background-color: #2f81d5;
+}
+
+.back-btn {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    padding: 8px;
+    background-color: #262626;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-btn:hover {
+    background-color: #000;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+</style>
+
+<h2>Create Post</h2>
+
+<form method="POST" enctype="multipart/form-data" class="create-post-form">
+    {% csrf_token %}
+    <input type="file" name="image" required><br><br>
+    <textarea name="caption" placeholder="Write a caption..."></textarea><br><br>
+    <button type="submit">Post</button>
+
+    <a href="{% url 'feed' %}" class="back-btn">← Back to Feed</a>
+</form>

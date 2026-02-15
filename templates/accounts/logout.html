@@ -1,0 +1,50 @@
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fafafa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.logout-card {
+    background-color: #fff;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    padding: 30px;
+    width: 320px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.logout-card h2 {
+    margin-bottom: 20px;
+}
+
+.logout-card button {
+    width: 100%;
+    background-color: #ed4956;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logout-card button:hover {
+    background-color: #d73745;
+}
+</style>
+
+<div class="logout-card">
+    <h2>Logout</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirm Logout</button>
+    </form>
+</div>
+

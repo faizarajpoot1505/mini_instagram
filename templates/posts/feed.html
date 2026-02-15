@@ -1,0 +1,173 @@
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fafafa;
+    margin: 0;
+    padding: 20px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.post-card {
+    background-color: #fff;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.post-card p b {
+    font-size: 16px;
+}
+
+.post-card img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.post-card p {
+    margin: 5px 0;
+}
+
+.like-btn {
+    background: none;
+    border: none;
+    color: #ed4956;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.comments {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.comments p {
+    margin: 5px 0;
+}
+
+.comments input[type="text"] {
+    width: 80%;
+    padding: 5px 10px;
+    border: 1px solid #dbdbdb;
+    border-radius: 20px;
+    outline: none;
+    margin-right: 5px;
+}
+
+.comments button {
+    background-color: #3897f0;
+    border: none;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.nav-links {
+    max-width: 600px;
+    margin: 20px auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #262626;
+    font-weight: bold;
+}
+
+.logout-btn {
+    display: block;
+    margin: 20px auto;
+    background-color: #ed4956;
+    color: #fff;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+</style>
+
+<h2>Feed</h2>
+
+<div class="nav-links">
+    <a href="{% url 'create_post' %}">Add New Post</a>
+    <a href="{% url 'profile' request.user.username %}">My Profile</a>
+    <a href="{% url 'suggestions' %}">Find People</a>
+    <a href="{% url 'notifications' %}">🔔 Notifications</a>
+</div>
+
+{% for post in posts %}
+  <div class="post-card">
+
+      <p>
+          <a href="{% url 'profile' post.user.username %}">
+              <b>{{ post.user.username }}</b>
+          </a>
+      </p>
+
+      {% if post.image %}
+        <img src="{{ post.image.url }}">
+      {% endif %}
+
+      <p>{{ post.caption }}</p>
+      <small>{{ post.created_at }}</small>
+
+      <hr>
+
+      <form action="{% url 'toggle_like' post.id %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="like-btn">
+              ❤️ {{ post.likes.count }} Likes
+          </button>
+      </form>
+
+      <hr>
+
+      <div class="comments">
+          {% for comment in post.comments.all %}
+              <p>
+                  <a href="{% url 'profile' comment.user.username %}">
+                      <strong>{{ comment.user.username }}</strong>
+                  </a>: 
+                  {{ comment.text }}
+
+                  {% if comment.user == request.user %}
+                  <form action="{% url 'delete_comment' comment.id %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                  </form>
+                  {% endif %}
+              </p>
+          {% empty %}
+              <p>No comments yet.</p>
+          {% endfor %}
+
+          <form action="{% url 'add_comment' post.id %}" method="post">
+              {% csrf_token %}
+              <input type="text" name="text" placeholder="Write a comment">
+              <button type="submit">Comment</button>
+          </form>
+      </div>
+
+  </div>
+{% empty %}
+   <p style="text-align:center;">No posts yet.</p>
+{% endfor %}
+
+<form action="/accounts/logout/" method="post">
+    {% csrf_token %}
+    <button type="submit" class="logout-btn">Logout</button>
+</form>

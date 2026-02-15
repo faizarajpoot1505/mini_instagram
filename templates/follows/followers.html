@@ -1,0 +1,74 @@
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fafafa;
+    text-align: center;
+    padding: 20px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.follow-list {
+    list-style: none;
+    padding: 0;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.follow-card {
+    background-color: #fff;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.follow-card a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #262626;
+}
+
+.follow-card a:hover {
+    text-decoration: underline;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 18px;
+    background-color: #3897f0;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    background-color: #2f81d5;
+}
+</style>
+
+<h2>Followers of {{ profile_user.username }}</h2>
+
+<ul class="follow-list">
+{% for user in followers %}
+    <li class="follow-card">
+        <a href="{% url 'profile' user.user.username %}">
+            {{ user.user.username }}
+        </a>
+    </li>
+{% empty %}
+    <li class="follow-card">No followers yet.</li>
+{% endfor %}
+</ul>
+
+<a href="{% url 'profile' profile_user.username %}" class="back-link">
+    ← Back to profile
+</a>
+
+

@@ -1,0 +1,55 @@
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fafafa;
+    text-align: center;
+    padding: 20px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.post-card {
+    background-color: #fff;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    padding: 10px 15px;
+    max-width: 500px;
+    margin: 15px auto;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.post-card img {
+    width: 100%;
+    max-height: 300px;  
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 8px;
+}
+
+.post-card p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.post-card small {
+    color: #8e8e8e;
+    font-size: 12px;
+}
+</style>
+
+<h2>My Posts</h2>
+
+{% for post in posts %}
+    <div class="post-card">
+        <img src="{{ post.image.url }}">
+        <p>{{ post.caption }}</p>
+        <small>{{ post.created_at }}</small>
+    </div>
+{% empty %}
+    <p>No posts yet.</p>
+{% endfor %}
+
+

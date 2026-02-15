@@ -1,0 +1,89 @@
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fafafa;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.suggestion-card {
+    background-color: #fff;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    padding: 10px 15px;
+    max-width: 500px;
+    margin: 10px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.suggestion-card strong {
+    font-size: 16px;
+}
+
+.suggestion-card button {
+    background-color: #3897f0;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.suggestion-card button:hover {
+    background-color: #2f81d5;
+}
+
+.suggestion-card .following-btn {
+    background-color: #fff;
+    color: #262626;
+    border: 1px solid #dbdbdb;
+}
+
+.suggestion-card .following-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.back-link {
+    display: block;
+    margin-top: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #262626;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+</style>
+
+<h2>Follow Suggestions</h2>
+
+{% for user in users %}
+    <div class="suggestion-card">
+        <strong>{{ user.username }}</strong>
+
+        <form action="{% url 'follow_unfollow' user.username %}" method="post">
+            {% csrf_token %}
+            {% if user.profile in following %}
+                <button type="submit" class="following-btn">Following</button>
+            {% else %}
+                <button type="submit">Follow</button>
+            {% endif %}
+        </form>
+    </div>
+{% empty %}
+    <p>No suggestions available.</p>
+{% endfor %}
+
+<a href="{% url 'feed' %}" class="back-link">Back to Feed</a>
+
+
